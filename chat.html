@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EmoFlux Chatbot</title>
+    <style>
+        body { font-family: Arial; background:#f2f2f2; }
+
+        .chat-container {
+            width: 350px; height: 500px;
+            background: white; margin: 50px auto;
+            border-radius: 10px; display:flex; flex-direction:column;
+            box-shadow: 0 0 10px gray;
+        }
+
+        .header {
+            background:#6c63ff; color:white;
+            padding:15px; text-align:center;
+        }
+
+        .chat-box {
+            flex:1; padding:10px; overflow-y:auto;
+        }
+
+        .user {
+            background:#d1e7ff; margin:5px;
+            padding:8px; border-radius:10px;
+            text-align:right;
+        }
+
+        .bot {
+            background:#e2e2e2; margin:5px;
+            padding:8px; border-radius:10px;
+            text-align:left;
+        }
+
+        .input-area { display:flex; }
+
+        input {
+            flex:1; padding:10px;
+            border:none; outline:none;
+        }
+
+        button {
+            padding:10px; background:#6c63ff;
+            color:white; border:none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="chat-container">
+    <div class="header">EmoFlux Bot 🤖</div>
+
+    <div class="chat-box" id="chatBox"></div>
+
+    <div class="input-area">
+        <input type="text" id="userInput" placeholder="Type message...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</div>
+
+<script>
+
+let state = ""; // 🔥 remembers conversation
+
+function sendMessage() {
+    let inputBox = document.getElementById("userInput");
+    let text = inputBox.value.trim();
+
+    if(text === "") return;
+
+    addMessage(text, "user");
+    inputBox.value = "";
+
+    setTimeout(() => {
+        let reply = getReply(text);
+        addMessage(reply, "bot");
+    }, 600);
+}
+
+function addMessage(text, type) {
+    let chatBox = document.getElementById("chatBox");
+
+    let msg = document.createElement("div");
+    msg.className = type;
+    msg.innerText = text;
+
+    chatBox.appendChild(msg);
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+function getReply(input) {
+    input = input.toLowerCase();
+
+    // GREETING
+    if(input.includes("hi") || input.includes("hello")) {
+        state = "";
+        return "Hi 😊 how are you feeling today?";
+    }
+
+    // USER SAYS SAD
+    if(input.includes("sad")) {
+        state = "sad";
+        return "Oh no 💙 why are you feeling sad? What happened?";
+    }
+
+    // USER EXPLAINS SADNESS
+    if(state === "sad") {
+        state = "";
+        return "That sounds really tough 😔 but you're not alone. I'm here for you 💙 take it slow okay?";
+    }
+
+    // USER SAYS BORED
+    if(input.includes("bored")) {
+        state = "bored";
+        return "Hmm bored huh 😏 why are you bored?";
+    }
+
+    // USER EXPLAINS BOREDOM
+    if(state === "bored") {
+        state = "";
+        return "Got it 😌 let’s fix that! Go play a game 🎮 refresh your mood!";
+    }
+
+    // HAPPY
+    if(input.includes("happy")) {
+        return "That’s great 😄 keep that positive energy!";
+    }
+
+    // STUDY
+    if(input.includes("study")) {
+        return "Start small 🎯 even 10 minutes is enough!";
+    }
+
+    // DEFAULT
+    return "Hmm interesting 👀 tell me more";
+}
+
+</script>
+
+</body>
+</html>
